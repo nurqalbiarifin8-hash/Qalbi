@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Menyenangkan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        utama: '#FFC0CB',
+                        gelap: '#FF69B4',
+                        terang: '#FFE4E1'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .konten-tengah {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .bayangan {
+                box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            }
+        }
+    </style>
+</head>
+<body class="bg-utama min-h-screen konten-tengah p-5">
+    <div class="bg-white rounded-2xl bayangan p-8 max-w-md w-full text-center">
+        <!-- Stiker Pendukung -->
+        <div class="text-gelap text-6xl mb-5">
+            <i class="fa fa-book mr-3"></i>
+            <i class="fa fa-pencil mr-3"></i>
+            <i class="fa fa-lightbulb-o"></i>
+        </div>
+
+        <h1 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold text-gelap mb-4">Ayo Belajar!</h1>
+        <p class="text-gray-600 mb-8 text-lg">Apakah kamu ingin mulai menulis dan belajar hari ini?</p>
+
+        <div class="flex justify-center gap-5 mb-8">
+            <button id="tombolMau" class="bg-gelap hover:bg-[#FF1493] text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                Mau ✨
+            </button>
+            <button id="tombolTidak" class="bg-terang border-2 border-gelap text-gelap font-semibold py-3 px-8 rounded-full transition-all duration-300">
+                Tidak ❌
+            </button>
+        </div>
+
+        <div id="kotakPesan" class="p-5 rounded-xl bg-terang hidden">
+            <p id="teksPesan" class="text-gray-700 font-medium"></p>
+        </div>
+    </div>
+
+    <script>
+        // Ambil elemen
+        const tombolMau = document.getElementById('tombolMau');
+        const tombolTidak = document.getElementById('tombolTidak');
+        const kotakPesan = document.getElementById('kotakPesan');
+        const teksPesan = document.getElementById('teksPesan');
+
+        // Daftar pesan positif
+        const pesanPositif = [
+            'Hebat! Menulis adalah cara terbaik untuk melatih pikiran dan menyimpan ilmu ✍️📚',
+            'Bagus sekali! Setiap kata yang kamu tulis adalah langkah maju dalam belajar 💪✨',
+            'Luar biasa! Semangat menulismu akan membawamu menuju kesuksesan 🚀📖',
+            'Tepat sekali! Belajar dan menulis membuat otak tetap aktif dan cerdas 💡😊',
+            'Pilihan yang bijak! Dengan menulis, kamu berbagi pemikiran dan menambah wawasan 🌱📝'
+        ];
+
+        // Posisi tombol tidak
+        let posisiKanan = false;
+
+        // Fungsi tombol MAU
+        tombolMau.addEventListener('click', () => {
+            // Tampilkan pesan acak
+            const acak = Math.floor(Math.random() * pesanPositif.length);
+            teksPesan.textContent = pesanPositif[acak];
+            kotakPesan.classList.remove('hidden');
+
+            // Kembalikan posisi tombol Tidak ke tempat semula jika sedang bergerak
+            tombolTidak.style.transform = 'translateX(0px)';
+        });
+
+        // Fungsi tombol TIDAK
+        tombolTidak.addEventListener('click', () => {
+            // Sembunyikan pesan jika terbuka
+            kotakPesan.classList.add('hidden');
+
+            // Geser tombol ke kiri dan kanan terus-menerus
+            if (posisiKanan) {
+                tombolTidak.style.transform = 'translateX(-120px)';
+            } else {
+                tombolTidak.style.transform = 'translateX(120px)';
+            }
+            posisiKanan = !posisiKanan;
+        });
+    </script>
+</body>
+</html>
